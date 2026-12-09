@@ -1,0 +1,12 @@
+[Unit]
+Description=Send local IP addresses via Pushover at boot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/pushover-ip.env
+ExecStart=/usr/local/bin/notify-ip.sh
+
+[Install]
+WantedBy=multi-user.target
